@@ -79,8 +79,18 @@ CASES = {
         alt="Мариноване м’ясо на тарілці та крафтовий пакет Галицької Свіжини",
         hero="gal-svizina/hero",
     ),
+    "flexident": dict(
+        title="Flexident: follow the smile — навігація для клініки",
+        year="2026",
+        kpi="3 концепції навігації",
+        tags="Health Care · Key visual · Дизайн · 3D-візуалізація",
+        niche="health",
+        service="kv",
+        alt="Фіолетовий лайтбокс Flexident «02 поверх» на стіні клініки",
+        hero="flexident/hero",
+    ),
 }
-ORDER = ["okko", "samokus", "kuriar", "svizhyna"]
+ORDER = ["okko", "samokus", "kuriar", "svizhyna", "flexident"]
 
 
 def card(key, sizes=SIZES_CARD3, heading="h3", i=0):
@@ -353,6 +363,35 @@ def triptych(*items):
       <div class="triptych" data-scroll><div class="container triptych__grid" data-stagger>{cells}</div></div>'''
 
 
+def gallery(*items, flat=False):
+    """Separate images in one row, columns sized to each image so heights match.
+    Item: (name, alt) or (name, alt, opts); opts: label (shown above instead of the
+    number below), note (text under the image), flat (overrides the gallery's).
+    flat: the image already sits on the page background (no card, no radius)."""
+    items = [(n, a, o[0] if o else {}) for n, a, *o in items]
+    sizes = [Image.open(IMG / f"{n}.webp").size for n, _, _ in items]
+    cols = " ".join(f"{w / h:.3f}fr" for w, h in sizes)
+    cells = []
+    for i, (n, a, o) in enumerate(items, 1):
+        mod = " gallery__item--flat" if o.get("flat", flat) else ""
+        label = f'<figcaption class="gallery__label">{o["label"]}</figcaption>' if "label" in o else ""
+        media = f'<div class="gallery__media">{img(n, a, "(min-width: 900px) 45vw, 80vw")}</div>'
+        note = f'<p class="gallery__note">{o["note"]}</p>' if "note" in o else ""
+        num = "" if label else f"<figcaption>{i:02d}</figcaption>"
+        cells.append(f'<figure class="gallery__item{mod}">{label}{media}{num}{note}</figure>')
+    return f'''
+      <div class="gallery" data-scroll><div class="container gallery__grid" style="--cols:{cols}" data-stagger>{"".join(cells)}</div></div>'''
+
+
+def maket(num, layout_alt, visual_alt, note, layout="", visual=""):
+    """A sign concept: flat layout on the left, its visualisation with a description on the right."""
+    n = num.split("-")[0]
+    base = f"flexident/maket-{num.lstrip('0')}"
+    return gallery(
+        (f"{base}-layout", layout_alt, dict(label=layout or f"Макет {n}", flat=True)),
+        (f"{base}-visual", visual_alt, dict(label=visual or f"Візуалізація {n}", note=note)))
+
+
 def stage(kicker, title, *paras):
     body = "\n".join(f"            <p>{p}</p>" for p in paras)
     return f'''
@@ -549,6 +588,40 @@ SVIZHYNA = case_page(
             "Продовжуємо працювати з новими форматами, ідеями та інфоприводами, перетворюючи активне життя Галицької Свіжини на системну та впізнавану комунікацію."),
 )
 
+FLEXIDENT = case_page(
+    "flexident", 5, "flexident/logo", "Flexident", "FLEXIDENT", "2026",
+    "Follow the smile: розробка навігації для клініки",
+    ("Медицина та Health Care", ["Key visual", "Дизайн"],
+     ["Графічний дизайн", "3D-візуалізація", "Дизайн носіїв"]),
+    stage("Задача", "Розробка навігаційної системи",
+          "Завдання полягало в тому, щоб зробити простір FLEXIDENT інтуїтивно зрозумілим для кожного пацієнта, зберігши впізнаваний характер бренду.",
+          "Ми розробили концепцію навігаційної системи, у якій функціональність поєднується з айдентикою клініки: фірмовими кольорами, графічними елементами та візуальною мовою.",
+          "Так навігація стає не просто набором вказівників, а органічною частиною брендованого простору.",
+          'Designer &amp; concept creator: <a href="https://www.instagram.com/marianavradii/" target="_blank" rel="noopener">@marianavradii</a>')
+    + maket("01", "Макет 01: жовті таблички Flexident «02 поверх» і «Приємна стоматологія» зі стрілкою",
+            "Жовта металева табличка Flexident «02 поверх» з рельєфним тисненням на стіні",
+            "Навігаційна табличка виконана з листового металу з порошковим фарбуванням. Текстові елементи — рельєфне тиснення металу з невеликою висотою підйому.<br><br>"
+            "Монтаж здійснюється двома декоративними болтами через корпус таблички або кріплення прихованого монтажу.")
+    + maket("01-grid", "Біла табличка Flexident зі стрілкою «Приємна стоматологія»",
+            "Біла табличка Flexident на жовтій металевій решітці",
+            "Ще одна ідея — коли таблички монтуються на металеву решітку у фірмовому кольорі. Цей елемент повторює характерні деталі інтер’єру та рецепції клініки, завдяки чому навігація органічно доповнює стиль клініки.",
+            layout="Макет 01 · варіант", visual="На металевій решітці")
+    + maket("02", "Макет 02: фіолетові вивіски Flexident зі стрілками та плашкою «02 поверх»",
+            "Фіолетова настінна вивіска Flexident з жовтою стрілкою та плашкою «02 поверх»",
+            "Настінна навігаційна вивіска з декількох окремих елементів різної форми. Логотип, номер поверху та навігаційна стрілка об’єднані в єдину композицію. Глянцева або матова поверхня. Без підсвітки.")
+    + maket("03", "Макет 03: фіолетові панелі Flexident «Приємна стоматологія» та «02 поверх»",
+            "Фіолетовий лайтбокс Flexident «02 поверх» з підсвіткою на стіні",
+            "Об’ємна вивіска — лайтбокс, яка кріпиться перпендикулярно до стіни або паралельно (залежить від обраного місця розташування). Корпус виконаний у фірмовому фіолетовому кольорі, а графіка пропускає світло, завдяки чому м’яко підсвічується зсередини.")
+    + stage("Простір", "Пропозиції для встановлення навігації")
+    + gallery(("flexident/placement-1", "Хол біля входу: місце для фіолетової таблички Flexident «02 поверх»"),
+              ("flexident/placement-2", "Сходи на другий поверх: місце для білої таблички Flexident «02 поверх»"),
+              ("flexident/placement-3", "Хол: місце для білої таблички Flexident зі стрілкою «02 поверх»"), flat=True)
+    + stage("Вхід", "Пропозиції наліпок для входу")
+    + gallery(("flexident/sticker-1", "Наліпка на скляні двері: логотип Flexident і графік роботи"),
+              ("flexident/sticker-2", "Наліпка на скляні двері: логотип Flexident і великі фірмові дуги-усмішки"),
+              ("flexident/sticker-3", "Наліпка на скляні двері: логотип, графік, QR-код і розсип кольорових усмішок")),
+)
+
 page("index.html", "Портфоліо — Submarine Creative Agency",
      "Портфоліо Submarine Creative Agency: стратегія, креатив, SMM та інфлюенс-маркетинг з 2018 року.",
      "home", HOME, home=True)
@@ -556,4 +629,5 @@ page("okko.html", "OKKO — кейс Submarine", "OKKO × Submarine: 8 рокі�
 page("samokus.html", "Samokus — кейс Submarine", "Samokus × Submarine: запуск бренду морозива для собак.", "samokus", SAMOKUS)
 page("kuriar.html", "Куріяр — кейс Submarine", "Куріяр × Submarine: системна присутність бренду в Instagram та Facebook.", "kuriar", KURIAR)
 page("svizhyna.html", "Галицька Свіжина — кейс Submarine", "Галицька Свіжина × Submarine: свіжий погляд на м’ясний SMM для великої мережі.", "svizhyna", SVIZHYNA)
+page("flexident.html", "Flexident — кейс Submarine", "Flexident × Submarine: follow the smile — навігаційна система для стоматологічної клініки.", "flexident", FLEXIDENT)
 print(f"built {len(ORDER) + 1} pages")
