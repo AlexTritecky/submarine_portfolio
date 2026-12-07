@@ -4,7 +4,7 @@ assets/img/okko/*.png
 assets/img/okko/*.jpg
 assets/video/samokus-reels-*
 assets/video/kuriar-video-*
-assets/img/*.png
-assets/img/gal-svizina/*.png
-assets/img/gal-svizina/publications/
+assets/img/*/*.png
+assets/img/svizhyna/publications/
 assets/video/gal-sviz/
+assets/video/mamash/keys-*

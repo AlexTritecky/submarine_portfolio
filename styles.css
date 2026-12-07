@@ -366,7 +366,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---------- Reels: inline 9:16 videos ---------- */
 .reels { padding-block: var(--s6); }
-.reels__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
+.reels__grid { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: var(--s4); }
 .reel {
   position: relative; margin: 0; aspect-ratio: 9 / 16; isolation: isolate;
   border-radius: var(--radius); overflow: hidden; background: var(--surface);

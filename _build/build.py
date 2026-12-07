@@ -50,6 +50,7 @@ CASES = {
         niche="auto",
         service="strategy smm creative production special",
         alt="OKKO — людина тримає шаурму у фірмовій упаковці",
+        hero="okko/okko-shawarma-branded-packaging",
     ),
     "samokus": dict(
         title="Samokus: морозимо для тих, кого любимо",
@@ -59,6 +60,7 @@ CASES = {
         niche="pet",
         service="strategy smm-strategy smm creative production kv influence branding",
         alt="Три стаканчики морозива для собак Samokus на шкіряному дивані",
+        hero="samokus/samokus-dog-ice-cream-cups",
     ),
     "kuriar": dict(
         title="Куріяр: від виробництва до вашої стрічки",
@@ -68,6 +70,7 @@ CASES = {
         niche="fmcg",
         service="smm-strategy smm creative production influence ads",
         alt="Мариновані курячі гомілки Куріяр на дерев’яній дошці зі спеціями",
+        hero="kuriar/kuriar-marinated-chicken-drumsticks",
     ),
     "svizhyna": dict(
         title="Галицька Свіжина: свіжий погляд на м’ясний SMM",
@@ -77,7 +80,7 @@ CASES = {
         niche="fmcg",
         service="smm creative production ads influence",
         alt="Мариноване м’ясо на тарілці та крафтовий пакет Галицької Свіжини",
-        hero="gal-svizina/hero",
+        hero="svizhyna/halytska-svizhyna-marinated-meat",
     ),
     "flexident": dict(
         title="Flexident: follow the smile — навігація для клініки",
@@ -87,16 +90,26 @@ CASES = {
         niche="health",
         service="kv",
         alt="Фіолетовий лайтбокс Flexident «02 поверх» на стіні клініки",
-        hero="flexident/hero",
+        hero="flexident/flexident-navigation-pack-cover",
+    ),
+    "mamash": dict(
+        title="MAMASH: поки інші знімали косметику, ми вигадували історії",
+        year="2023–2025",
+        kpi="2 роки лімітованих історій",
+        tags="Beauty · Стратегія · SMM · Креатив · Продакшн · Мерч",
+        niche="beauty",
+        service="strategy merch smm creative production ads influence",
+        alt="Жінка тримає біля обличчя тюбик крему MAMASH",
+        hero="mamash/mamash-cream-tube-model",
     ),
 }
-ORDER = ["okko", "samokus", "kuriar", "svizhyna", "flexident"]
+ORDER = ["okko", "samokus", "kuriar", "svizhyna", "flexident", "mamash"]
 
 
 def card(key, sizes=SIZES_CARD3, heading="h3", i=0):
     c = CASES[key]
     return f'''<a class="case-card" href="{key}.html" style="--i:{i}" data-cursor data-niche="{c["niche"]}" data-service="{c["service"]}">
-        <div class="media">{img(c.get("hero", f"{key}-hero"), c["alt"], sizes)}</div>
+        <div class="media">{img(c["hero"], c["alt"], sizes)}</div>
         <div class="case-card__body">
           <div class="case-card__row"><span>{c["year"]}</span><span class="case-card__kpi">{c["kpi"]}</span></div>
           <{heading} class="card-title">{c["title"]}</{heading}>
@@ -148,7 +161,7 @@ def header(home):
     return f'''
 <header class="topbar">
   <a href="{logo}" class="topbar__logo" aria-label="Submarine — на головну">
-    <img src="assets/img/sub-logo.webp" alt="" width="44" height="44">
+    <img src="assets/img/site/submarine-logo.webp" alt="" width="44" height="44">
   </a>
   <nav class="topbar__nav" aria-label="Навігація">
     <a href="{cases}">Кейси</a>
@@ -229,7 +242,7 @@ HOME = f'''
     <div class="container hero__inner">
       <h1 class="hero__word" aria-label="Портфоліо">
         <span class="line"><span class="line__in">ПОРТ</span></span>
-        <span class="line-row"><span class="line"><span class="line__in">ФОЛІО</span></span><img class="hero__flower" src="assets/img/sub-logo.webp" alt="" width="300" height="300"></span>
+        <span class="line-row"><span class="line"><span class="line__in">ФОЛІО</span></span><img class="hero__flower" src="assets/img/site/submarine-logo.webp" alt="" width="300" height="300"></span>
       </h1>
       <div class="hero__side">
         <div class="hero__meta">
@@ -238,9 +251,9 @@ HOME = f'''
           <p>Стратегія · Креатив · SMM · Інфлюенс</p>
         </div>
         <a class="hero__collage" href="#cases" data-cursor aria-label="Дивитися кейси">
-          {img("kuriar-hero", "", "(min-width: 900px) 30vw, 60vw", "hero__shot hero__shot--1", priority=True)}
-          {img("samokus-hero", "", "(min-width: 900px) 30vw, 60vw", "hero__shot hero__shot--2", priority=True)}
-          {img("okko-hero", "", "(min-width: 900px) 30vw, 60vw", "hero__shot hero__shot--3", priority=True)}
+          {img(CASES["kuriar"]["hero"], CASES["kuriar"]["alt"], "(min-width: 900px) 30vw, 60vw", "hero__shot hero__shot--1", priority=True)}
+          {img(CASES["samokus"]["hero"], CASES["samokus"]["alt"], "(min-width: 900px) 30vw, 60vw", "hero__shot hero__shot--2", priority=True)}
+          {img(CASES["okko"]["hero"], CASES["okko"]["alt"], "(min-width: 900px) 30vw, 60vw", "hero__shot hero__shot--3", priority=True)}
         </a>
       </div>
       <div class="hero__bottom">
@@ -342,7 +355,7 @@ def reels(label, *items):
           </figure>''' for src, alt in items)
     return f'''
       <section class="reels" aria-label="{label}" data-scroll>
-        <div class="container reels__grid" data-stagger>
+        <div class="container reels__grid" style="--n:{len(items)}" data-stagger>
 {cards}
         </div>
       </section>'''
@@ -363,7 +376,7 @@ def triptych(*items):
       <div class="triptych" data-scroll><div class="container triptych__grid" data-stagger>{cells}</div></div>'''
 
 
-def gallery(*items, flat=False):
+def gallery(*items, flat=False, numbered=False):
     """Separate images in one row, columns sized to each image so heights match.
     Item: (name, alt) or (name, alt, opts); opts: label (shown above instead of the
     number below), note (text under the image), flat (overrides the gallery's).
@@ -377,19 +390,19 @@ def gallery(*items, flat=False):
         label = f'<figcaption class="gallery__label">{o["label"]}</figcaption>' if "label" in o else ""
         media = f'<div class="gallery__media">{img(n, a, "(min-width: 900px) 45vw, 80vw")}</div>'
         note = f'<p class="gallery__note">{o["note"]}</p>' if "note" in o else ""
-        num = "" if label else f"<figcaption>{i:02d}</figcaption>"
+        num = f"<figcaption>{i:02d}</figcaption>" if numbered and not label else ""
         cells.append(f'<figure class="gallery__item{mod}">{label}{media}{num}{note}</figure>')
     return f'''
       <div class="gallery" data-scroll><div class="container gallery__grid" style="--cols:{cols}" data-stagger>{"".join(cells)}</div></div>'''
 
 
-def maket(num, layout_alt, visual_alt, note, layout="", visual=""):
-    """A sign concept: flat layout on the left, its visualisation with a description on the right."""
-    n = num.split("-")[0]
-    base = f"flexident/maket-{num.lstrip('0')}"
+def maket(num, name, layout_alt, visual_alt, note, layout="", visual=""):
+    """A sign concept: flat layout on the left, its visualisation with a description on the right.
+    Files: flexident/flexident-{name}-layout.webp and -mockup.webp."""
+    base = f"flexident/flexident-{name}"
     return gallery(
-        (f"{base}-layout", layout_alt, dict(label=layout or f"Макет {n}", flat=True)),
-        (f"{base}-visual", visual_alt, dict(label=visual or f"Візуалізація {n}", note=note)))
+        (f"{base}-layout", layout_alt, dict(label=layout or f"Макет {num}", flat=True)),
+        (f"{base}-mockup", visual_alt, dict(label=visual or f"Візуалізація {num}", note=note)))
 
 
 def stage(kicker, title, *paras):
@@ -431,7 +444,7 @@ def case_page(key, num, logo, logo_alt, partner, period, tagline, facts, content
         <div class="container">
           <div class="case-hero__top"><span>{partner} × SUBMARINE</span><span>Період співпраці: {period}</span></div>
           <div class="case-hero__body">
-            <div class="media">{img(c.get("hero", f"{key}-hero"), c["alt"], "(min-width: 900px) 62vw, 100vw", priority=True)}</div>
+            <div class="media">{img(c["hero"], c["alt"], "(min-width: 900px) 62vw, 100vw", priority=True)}</div>
             <div class="case-hero__brand">
               <h1 class="case-hero__logo"><img src="assets/img/{logo}.webp" alt="{logo_alt}" {dims(logo)} fetchpriority="high"></h1>
               <p class="case-hero__tagline">{tagline}</p>
@@ -460,75 +473,75 @@ def case_page(key, num, logo, logo_alt, partner, period, tagline, facts, content
 
 
 OKKO = case_page(
-    "okko", 1, "okko-logo", "OKKO", "OKKO", "2018–2025", "8 років у режимі non-stop",
+    "okko", 1, "okko/okko-logo", "OKKO", "OKKO", "2018–2025", "8 років у режимі non-stop",
     ("АЗК та автомобільний сектор", ["Стратегія", "SMM", "Креатив", "Продакшн", "Спецпроєкти"],
      ["Instagram", "Facebook", "Digital Media"]),
     stage("Задача", "8 років комунікації, яка не зупиняється",
           "SUBMARINE стала частиною щоденної комунікації OKKO: від SMM-стратегії до продакшну, кампаній і спецпроєктів. Ми працювали з продуктами, сервісами, ситуативами та соціальними ініціативами — разом із брендом постійно рухали комунікацію АЗК, зважаючи на настрій аудиторії та світу навколо.")
-    + fig("okko-stats", "+130 зйомок, +16 000 кадрів, +3800 відео")
+    + fig("okko/okko-production-stats", "Продакшн OKKO в цифрах: +130 зйомок, +16 000 кадрів, +3800 відео")
     + stage("Ідея", "Ми винайшли тисячі способів не повторюватись та залишатись в контексті",
             "Їжа, сервіси, меми, ситуативи, великі кампанії та соціальні ініціативи — за 8 років співпраці OKKO розповідало про своє життя, ритм та вподобання гостей, завжди залишаючись впізнаваним.")
-    + fig("okko-collage", "Колаж кадрів зі зйомок OKKO: їжа, кава, гості на АЗК")
+    + fig("okko/okko-photoshoot-collage", "Колаж кадрів зі зйомок OKKO: їжа, кава, гості на АЗК")
     + stage("Виконання", "Продукти, сервіси, ситуативи та соціальні ініціативи")
-    + feed("Публікації OKKO в Instagram", (("okko/main-1", "Публікація OKKO «Айс меню»: чотири холодні кавові напої"), [
-        ("okko/opt-1", "Кіт на заправці OKKO: «Сварити OKKO, щоб зробили окремі каси для заправки»"),
-        ("okko/opt-2", "Пальне PULLS Diesel «Арктика −32°»: каністра в кризі"),
-        ("okko/opt-3", "Дівчина з брелоками та в’язаною сумкою біля OKKO"),
-        ("okko/opt-4", "«На АЗК знайдено той самий шоколад»"),
-        ("okko/opt-5", "Вихідні знижених цін на пальне OKKO"),
-        ("okko/opt-6", "Морозиво «Твого настрою» від OKKO летить у небі"),
-        ("okko/opt-7", "«Освіжи ідеї»: ріжок морозива з мініатюрними фігурками"),
-        ("okko/opt-8", "Новинка на OKKO — міні-хотдоги"),
-        ("okko/opt-9", "«Маленьке винце»: вина на АЗК OKKO"),
-    ]), (("okko/main-2", "«Восьмий пульстрон готується підсилити військо»: OKKO × Повернись живим"), [
-        ("okko/opt-10", "OKKO × Ukrarmor: шолом із шевроном «OKKO нСТАХА»"),
-        ("okko/opt-11", "131 млн грн заощаджено військовими завдяки Армія+ та «Зігріваємо захисників»"),
-        ("okko/opt-12", "«Одразу два пульстрони підсилили військо»"),
-        ("okko/opt-13", "Результати ліги «Дронопад»"),
-        ("okko/opt-14", "OKKO пригощає енергетиків ДТЕК на своїх АЗК"),
-        ("okko/opt-15", "Близько 53 тонни речей для рідних незнайомців у зелених контейнерах"),
-        ("okko/opt-16", "«Дев’ятий пульстрон готується підсилити військо»"),
-        ("okko/opt-17", "«Зігріваємо захисників»: 4 247 427 хотдогів і 7 303 102 чашки кави та чаю"),
-        ("okko/opt-18", "Відновлення будинку: до і після"),
+    + feed("Публікації OKKO в Instagram", (("okko/okko-post-ice-coffee-menu", "Публікація OKKO «Айс меню»: чотири холодні кавові напої"), [
+        ("okko/okko-post-cat-at-gas-station", "Кіт на заправці OKKO: «Сварити OKKO, щоб зробили окремі каси для заправки»"),
+        ("okko/okko-post-pulls-diesel-arctic", "Пальне PULLS Diesel «Арктика −32°»: каністра в кризі"),
+        ("okko/okko-post-girl-knitted-bag", "Дівчина з брелоками та в’язаною сумкою біля OKKO"),
+        ("okko/okko-post-chocolate", "Публікація OKKO: «На АЗК знайдено той самий шоколад»"),
+        ("okko/okko-post-fuel-discount-weekend", "Вихідні знижених цін на пальне OKKO"),
+        ("okko/okko-post-ice-cream-in-sky", "Морозиво «Твого настрою» від OKKO летить у небі"),
+        ("okko/okko-post-ice-cream-cone-figures", "Публікація OKKO «Освіжи ідеї»: ріжок морозива з мініатюрними фігурками"),
+        ("okko/okko-post-mini-hot-dogs", "Новинка на OKKO — міні-хотдоги"),
+        ("okko/okko-post-wine", "«Маленьке винце»: вина на АЗК OKKO"),
+    ]), (("okko/okko-post-eighth-pulstron", "«Восьмий пульстрон готується підсилити військо»: OKKO × Повернись живим"), [
+        ("okko/okko-post-ukrarmor-helmet", "OKKO × Ukrarmor: шолом із шевроном «OKKO нСТАХА»"),
+        ("okko/okko-post-army-plus-savings", "OKKO: 131 млн грн заощаджено військовими завдяки Армія+ та «Зігріваємо захисників»"),
+        ("okko/okko-post-two-pulstrons", "OKKO × Повернись живим: «Одразу два пульстрони підсилили військо»"),
+        ("okko/okko-post-dronopad-league", "Публікація OKKO: результати ліги «Дронопад»"),
+        ("okko/okko-post-dtek-energy-workers", "OKKO пригощає енергетиків ДТЕК на своїх АЗК"),
+        ("okko/okko-post-donation-containers", "OKKO: близько 53 тонни речей для рідних незнайомців у зелених контейнерах"),
+        ("okko/okko-post-ninth-pulstron", "OKKO × Повернись живим: «Дев’ятий пульстрон готується підсилити військо»"),
+        ("okko/okko-post-warming-defenders", "OKKO «Зігріваємо захисників»: 4 247 427 хотдогів і 7 303 102 чашки кави та чаю"),
+        ("okko/okko-post-house-restoration", "Публікація OKKO: відновлення будинку до і після"),
     ]))
     + stage("Результати", "Результати співпраці",
             "Ми фокусувалися не лише на зростанні фанбази, а на побудові активного ком’юніті. Постійно шукали нові теми, формати та приводи для взаємодії, щоб комунікація розвивалася разом із брендом та його аудиторією.",
             "Результат: +199 095 нових підписників на двох платформах і ком’юніті, яке продовжує зростати.")
-    + fig("okko-results", "Профіль OKKO в Instagram до та після співпраці"),
+    + fig("okko/okko-instagram-before-after", "Профіль OKKO в Instagram до та після співпраці"),
 )
 
 SAMOKUS = case_page(
-    "samokus", 2, "samokus-logo", "Samokus", "SAMOKUS", "травень–червень 2026",
+    "samokus", 2, "samokus/samokus-logo", "Samokus", "SAMOKUS", "травень–червень 2026",
     "Морозимо для тих, кого любимо",
     ("Pet Care", ["SMM-стратегія", "Комплексний SMM", "Креатив", "Продакшн", "Key visual", "Медіа та інфлюенс-маркетинг"],
      ["Instagram", "UGC / UGC Creators", "Creative Production", "Consulting"]),
     stage("Задача", "Запуск бренду",
           "Виклик: познайомити аудиторію з абсолютно новим брендом та пояснити продукт, про який більшість собачників навіть не чула.",
           "Ми почали з дослідження ринку та аудиторії, розробили стратегію просування, унікальний Tone of Voice та Key Visual. І свідомо відмовившись від звичних для pet-категорії візуальних і вербальних кліше, створили власний характер SAMOKUS.")
-    + fig("samokus-strategy", "Фрагменти стратегії Samokus: цілі, аналіз Tone of Voice, слова та фрази-фішки")
-    + fig("samokus-brand", "Айдентика Samokus: кольорова палітра, аватарки, highlights, шрифти та сторіс")
+    + fig("samokus/samokus-smm-strategy", "Фрагменти стратегії Samokus: цілі, аналіз Tone of Voice, слова та фрази-фішки")
+    + fig("samokus/samokus-brand-identity", "Айдентика Samokus: кольорова палітра, аватарки, highlights, шрифти та сторіс")
     + stage("Виконання", "Контент і продакшн",
             "Основою комунікації зробили справжніх собак та їх емоції. AI використовували точково — для легкого розважального контенту, який доповнював живі фото- та відеозйомки.",
             "А коли SAMOKUS почав активно з’являтися на офлайн-подіях — інтегрували їх у контент, знайомлячи з брендом не лише власників собак, а й потенційних B2B-партнерів.")
-    + fig("samokus-photos", "Фотозйомка собак різних порід із морозивом Samokus")
-    + fig("samokus-feed", "Публікації Samokus в Instagram: смаки, інструкції, розіграш")
+    + fig("samokus/samokus-dogs-photoshoot", "Фотозйомка собак різних порід із морозивом Samokus")
+    + fig("samokus/samokus-instagram-feed", "Публікації Samokus в Instagram: смаки, інструкції, розіграш")
     + reels("Reels Samokus",
-            ("samokus/reel-1", "Чорний пес куштує морозиво Samokus на вулиці"),
-            ("samokus/reel-2", "Собаки співають на сцені Samokus"),
-            ("samokus/reel-3", "Доберман обирає між трьома смаками Samokus"))
+            ("samokus/samokus-reel-black-dog-tasting", "Чорний пес куштує морозиво Samokus на вулиці"),
+            ("samokus/samokus-reel-singing-dogs", "Собаки співають на сцені Samokus"),
+            ("samokus/samokus-reel-doberman-flavours", "Доберман обирає між трьома смаками Samokus"))
     + stage("Інфлюенс", "Слово дегустаторам",
             "Щоб новий продукт швидше знаходив свою аудиторію, ми залучили pet-блогерів та UGC-креаторів: сформували базу релевантних dog-акаунтів і супроводжували бартерні співпраці — від перших домовленостей до виходу контенту.")
     + reels("UGC-відео pet-блогерів",
-            ("samokus/reel-4", "Пес у жовтій панамі куштує морозиво Samokus"),
-            ("samokus/reel-5", "«Стоп… собакам морозиво!»: стаканчики Samokus на пляжі"),
-            ("samokus/reel-6", "Французький бульдог чекає на морозиво Samokus зі смаком вишні"))
+            ("samokus/samokus-ugc-dog-yellow-panama", "Пес у жовтій панамі куштує морозиво Samokus"),
+            ("samokus/samokus-ugc-beach-ice-cream", "«Стоп… собакам морозиво!»: стаканчики Samokus на пляжі"),
+            ("samokus/samokus-ugc-french-bulldog-cherry", "Французький бульдог чекає на морозиво Samokus зі смаком вишні"))
     + stage("Результати", "Результати співпраці",
             "За перший місяць ми сформували впізнаваний характер бренду, познайомили людей із новою продуктовою категорією та заклали основу для подальшого розвитку комунікації.")
-    + fig("samokus-results", "Доберман тримає лапу на стаканчику морозива Samokus"),
+    + fig("samokus/samokus-doberman-ice-cream", "Доберман тримає лапу на стаканчику морозива Samokus"),
 )
 
 KURIAR = case_page(
-    "kuriar", 3, "kuriar-logo", "Куріяр", "КУРІЯР", "лютий 2026 — дотепер",
+    "kuriar", 3, "kuriar/kuriar-logo", "Куріяр", "КУРІЯР", "лютий 2026 — дотепер",
     "Від виробництва до вашої стрічки",
     ("FMCG / Продукти та напої", ["SMM-стратегія", "Комплексний SMM", "Креатив", "Продакшн", "Медіа та інфлюенс-маркетинг"],
      ["Instagram", "Facebook", "AI Generation", "Meta Ads", "Фото- та відеопродакшн"]),
@@ -536,60 +549,60 @@ KURIAR = case_page(
           "Куріяр прийшов до нас із завданням побудувати системну присутність бренду в Instagram та Facebook. Але просто регулярно показувати курятину — не наш метод.",
           "Ми адаптували бренд-стратегію до соцмереж: розробили SMM-стратегію, визначили принципи комунікації, візуальний напрям і контентні рубрики.",
             "Так з’явилася система, у якій курятина — лише початок розмови. Далі — рецепти, виробництво, люди, партнери та креативні експерименти.")
-    + fig("kuriar-strategy", "Фрагменти стратегії Куріяр: цілі в соцмережах, мудборд, спосіб споживання")
-    + fig("kuriar-brand", "«Спочатку була курка»: обкладинки Facebook, highlights та публікації Куріяр")
+    + fig("kuriar/kuriar-smm-strategy", "Фрагменти стратегії Куріяр: цілі в соцмережах, мудборд, спосіб споживання")
+    + fig("kuriar/kuriar-social-media-identity", "«Спочатку була курка»: обкладинки Facebook, highlights та публікації Куріяр")
     + stage("Виконання", "Контент і продакшн",
             "Знімаємо Куріяр там, де вирує його справжнє життя: на виробництві, у фірмових магазинах, офісі та на виїзних подіях. Показуємо не лише продукт, а й людей, процеси та історії, які стоять за брендом.",
             "А коли реальності стає замало — підключаємо AI. Створюємо контент, експериментуємо із сюжетами та втілюємо ідеї, для яких звичайного знімального майданчика було б недостатньо.",
             "Так у стрічці Куріяру поєднуються справжнє життя бренду та креатив, який виходить за його межі.")
-    + loop_video("kuriar/content", "Зйомки та діджитал Куріяр: пости, виробництво, магазини та AI-візуали")
+    + loop_video("kuriar/kuriar-content-production", "Зйомки та діджитал Куріяр: пости, виробництво, магазини та AI-візуали")
     + stage("Результати", "Результати співпраці",
             "Системна робота зі стратегією, контентом, продакшном та креативами дає вимірювані результати. За час співпраці ми збільшили аудиторію в Instagram більш ніж у 4 рази, а у Facebook — у 3,5 раза.",
             "І це не фінальні результати. Ми продовжуємо експериментувати з форматами, знаходити нові точки контакту з аудиторією та розвивати присутність бренду в соцмережах.")
-    + fig("kuriar-growth", "Профілі Куріяр до та після: Instagram 471 → 2 007 підписників (+326%), Facebook 1 400 → 4 900 (+250%)"),
+    + fig("kuriar/kuriar-instagram-facebook-growth", "Профілі Куріяр до та після: Instagram 471 → 2 007 підписників (+326%), Facebook 1 400 → 4 900 (+250%)"),
 )
 
 SVIZHYNA = case_page(
-    "svizhyna", 4, "gal-svizina/logo", "Галицька Свіжина", "ГАЛИЦЬКА СВІЖИНА", "липень 2026 — дотепер",
+    "svizhyna", 4, "svizhyna/halytska-svizhyna-logo", "Галицька Свіжина", "ГАЛИЦЬКА СВІЖИНА", "липень 2026 — дотепер",
     "Свіжий погляд на м’ясний SMM",
     ("FMCG / Продукти та напої", ["Комплексний SMM", "Креатив", "Продакшн", "Рекламні кампанії", "Медіа та інфлюенс-маркетинг"],
      ["Instagram", "Facebook", "AI Generation", "Фото- та відеопродакшн"]),
     stage("Задача", "Велика мережа — єдині правила комунікації",
           "Масштабна мережа потребує не менш масштабного підходу до комунікації. Тож перш ніж створювати контент, ми заклали для нього міцний фундамент: проаналізували ринок і конкурентів, визначили напрям розвитку соцмереж та сформували внутрішню систему візуальних і комунікаційних правил — від стилю дизайну і тональності повідомлень до принципів подачі продукту, акцій та новин мережі.")
-    + triptych(("gal-svizina/macro-1", "Правила візуалу: макрокадри"),
-               ("gal-svizina/macro-2", "Мудборд Галицької Свіжини"),
-               ("gal-svizina/macro-3", "Правила візуалу: фірмовий червоний фон"))
-    + fig("gal-svizina/brand", "Айдентика соцмереж: стікери «BBQ-сезон разом», обкладинки Facebook, highlights, фони для репостів")
+    + triptych(("svizhyna/halytska-svizhyna-visual-rules-macro", "Правила візуалу Галицької Свіжини: макрокадри"),
+               ("svizhyna/halytska-svizhyna-moodboard", "Мудборд Галицької Свіжини"),
+               ("svizhyna/halytska-svizhyna-visual-rules-red-background", "Правила візуалу Галицької Свіжини: фірмовий червоний фон"))
+    + fig("svizhyna/halytska-svizhyna-social-media-identity", "Айдентика соцмереж Галицької Свіжини: стікери «BBQ-сезон разом», обкладинки Facebook, highlights, фони для репостів")
     + stage("Виконання", "Контент і продакшн",
             "Бренд живе в активному ритмі, а ми перетворюємо цей рух на контент. Регулярно організовуємо фото- та відеозйомки, працюємо з різними форматами і завданнями: від продуктових кадрів, що стимулюють продажі, до розважального контенту та креативних рекламних роликів.",
             "Наш підхід — знаходити комунікаційні можливості. Перетворювати події на інфоприводи, продукти — на бажання купити, а щоденне життя великої мережі — на контент, який формує впізнаваність і підтримує інтерес аудиторії.")
-    + fig("gal-svizina/photos", "Фотозйомка продукції Галицької Свіжини: стейк, ковбаски на грилі, вареники, застілля")
-    + feed("Публікації Галицької Свіжини в Instagram", (("gal-svizina/posts/post-7", "«Смаки, які ми пам’ятаємо з дитинства»: запечена курка з томатами"), [
-        ("gal-svizina/posts/post-1", "Ковбаса Наминака серед лаврового листя та перцю"),
-        ("gal-svizina/posts/post-2", "«М’ясний експрес»: швидка доставка по Львову та околицях"),
-        ("gal-svizina/posts/post-3", "20% з продажу — на підтримку фонду «Повернись живим»"),
-        ("gal-svizina/posts/post-4", "Червоні шафки з продукцією Наминака: «нехай смакує!»"),
-        ("gal-svizina/posts/post-5", "Ідеальний гарнір у Галицькій Свіжині: пошук Google на столі"),
-        ("gal-svizina/posts/post-6", "Шашлик «Вершкова ніжність»: 20% на підтримку «Пташок перемоги»"),
-        ("gal-svizina/posts/post-8", "«Набрид класичний шашлик? Спробуйте індичку» в брусничному маринаді"),
-        ("gal-svizina/posts/post-9", "Стейк рамп на тлі гір"),
-        ("gal-svizina/posts/post-10", "Топ сендвічів на сніданок"),
-        ("gal-svizina/posts/post-11", "Сендвіч з напівкопченою ковбаскою: рецепт"),
-        ("gal-svizina/posts/post-12", "Мангал: ковбаски для гриля, мариновані овочі, кукурудза"),
-        ("gal-svizina/posts/post-13", "5 помилок, які псують аргентинський стейк"),
+    + fig("svizhyna/halytska-svizhyna-product-photoshoot", "Фотозйомка продукції Галицької Свіжини: стейк, ковбаски на грилі, вареники, застілля")
+    + feed("Публікації Галицької Свіжини в Instagram", (("svizhyna/posts/halytska-svizhyna-post-roast-chicken", "Пост Галицької Свіжини: «Смаки, які ми пам’ятаємо з дитинства»: запечена курка з томатами"), [
+        ("svizhyna/posts/halytska-svizhyna-post-namynaka-sausage", "Пост Галицької Свіжини: ковбаса Наминака серед лаврового листя та перцю"),
+        ("svizhyna/posts/halytska-svizhyna-post-meat-express-delivery", "Пост Галицької Свіжини: «М’ясний експрес»: швидка доставка по Львову та околицях"),
+        ("svizhyna/posts/halytska-svizhyna-post-come-back-alive-charity", "Пост Галицької Свіжини: 20% з продажу — на підтримку фонду «Повернись живим»"),
+        ("svizhyna/posts/halytska-svizhyna-post-namynaka-red-shelves", "Пост Галицької Свіжини: червоні шафки з продукцією Наминака: «нехай смакує!»"),
+        ("svizhyna/posts/halytska-svizhyna-post-side-dish-search", "Ідеальний гарнір у Галицькій Свіжині: пошук Google на столі"),
+        ("svizhyna/posts/halytska-svizhyna-post-creamy-shashlik-charity", "Пост Галицької Свіжини: шашлик «Вершкова ніжність»: 20% на підтримку «Пташок перемоги»"),
+        ("svizhyna/posts/halytska-svizhyna-post-turkey-shashlik", "Пост Галицької Свіжини: «Набрид класичний шашлик? Спробуйте індичку» в брусничному маринаді"),
+        ("svizhyna/posts/halytska-svizhyna-post-rump-steak", "Пост Галицької Свіжини: стейк рамп на тлі гір"),
+        ("svizhyna/posts/halytska-svizhyna-post-breakfast-sandwiches", "Пост Галицької Свіжини: топ сендвічів на сніданок"),
+        ("svizhyna/posts/halytska-svizhyna-post-sausage-sandwich-recipe", "Пост Галицької Свіжини: рецепт сендвіча з напівкопченою ковбаскою"),
+        ("svizhyna/posts/halytska-svizhyna-post-grill-sausages", "Пост Галицької Свіжини: мангал з ковбасками для гриля, маринованими овочами та кукурудзою"),
+        ("svizhyna/posts/halytska-svizhyna-post-argentine-steak-mistakes", "Пост Галицької Свіжини: 5 помилок, які псують аргентинський стейк"),
     ]))
     + reels("Відео Галицької Свіжини",
-            ("svizhyna/reel-1", "Кур’єр із пакетом Галицької Свіжини на порозі"),
-            ("svizhyna/reel-2", "Шеф-кухар і юна помічниця готують на кухні Галицької Свіжини"),
-            ("svizhyna/reel-3", "Літнє застілля з ковбасками та стравами на грилі"))
-    + fig("gal-svizina/vatra", "Креативна кампанія «Ватра» — гуцул і гаучо: split-screen серія про карпатську ватру та аргентинське асадо, які говорять однією мовою — мовою вогню")
+            ("svizhyna/halytska-svizhyna-reel-courier-delivery", "Кур’єр із пакетом Галицької Свіжини на порозі"),
+            ("svizhyna/halytska-svizhyna-reel-chef-kitchen", "Шеф-кухар і юна помічниця готують на кухні Галицької Свіжини"),
+            ("svizhyna/halytska-svizhyna-reel-summer-grill", "Літнє застілля з ковбасками Галицької Свіжини та стравами на грилі"))
+    + fig("svizhyna/halytska-svizhyna-vatra-campaign", "Креативна кампанія «Ватра» — гуцул і гаучо: split-screen серія про карпатську ватру та аргентинське асадо, які говорять однією мовою — мовою вогню")
     + stage("Результати", "Результати співпраці",
             "За 4 місяці ми відзняли та запустили рекламну кампанію, організували 2 професійні продакшн-зйомки та понад 15 виїзних зйомок під актуальні потреби бренду. Розробили та реалізували креативну кампанію для запуску нового продукту.",
             "Продовжуємо працювати з новими форматами, ідеями та інфоприводами, перетворюючи активне життя Галицької Свіжини на системну та впізнавану комунікацію."),
 )
 
 FLEXIDENT = case_page(
-    "flexident", 5, "flexident/logo", "Flexident", "FLEXIDENT", "2026",
+    "flexident", 5, "flexident/flexident-logo", "Flexident", "FLEXIDENT", "2026",
     "Follow the smile: розробка навігації для клініки",
     ("Медицина та Health Care", ["Key visual", "Дизайн"],
      ["Графічний дизайн", "3D-візуалізація", "Дизайн носіїв"]),
@@ -598,28 +611,75 @@ FLEXIDENT = case_page(
           "Ми розробили концепцію навігаційної системи, у якій функціональність поєднується з айдентикою клініки: фірмовими кольорами, графічними елементами та візуальною мовою.",
           "Так навігація стає не просто набором вказівників, а органічною частиною брендованого простору.",
           'Designer &amp; concept creator: <a href="https://www.instagram.com/marianavradii/" target="_blank" rel="noopener">@marianavradii</a>')
-    + maket("01", "Макет 01: жовті таблички Flexident «02 поверх» і «Приємна стоматологія» зі стрілкою",
+    + maket("01", "metal-plate-sign", "Макет 01: жовті таблички Flexident «02 поверх» і «Приємна стоматологія» зі стрілкою",
             "Жовта металева табличка Flexident «02 поверх» з рельєфним тисненням на стіні",
             "Навігаційна табличка виконана з листового металу з порошковим фарбуванням. Текстові елементи — рельєфне тиснення металу з невеликою висотою підйому.<br><br>"
             "Монтаж здійснюється двома декоративними болтами через корпус таблички або кріплення прихованого монтажу.")
-    + maket("01-grid", "Біла табличка Flexident зі стрілкою «Приємна стоматологія»",
+    + maket("01", "white-sign-yellow-grid", "Біла табличка Flexident зі стрілкою «Приємна стоматологія»",
             "Біла табличка Flexident на жовтій металевій решітці",
             "Ще одна ідея — коли таблички монтуються на металеву решітку у фірмовому кольорі. Цей елемент повторює характерні деталі інтер’єру та рецепції клініки, завдяки чому навігація органічно доповнює стиль клініки.",
             layout="Макет 01 · варіант", visual="На металевій решітці")
-    + maket("02", "Макет 02: фіолетові вивіски Flexident зі стрілками та плашкою «02 поверх»",
+    + maket("02", "wall-sign", "Макет 02: фіолетові вивіски Flexident зі стрілками та плашкою «02 поверх»",
             "Фіолетова настінна вивіска Flexident з жовтою стрілкою та плашкою «02 поверх»",
             "Настінна навігаційна вивіска з декількох окремих елементів різної форми. Логотип, номер поверху та навігаційна стрілка об’єднані в єдину композицію. Глянцева або матова поверхня. Без підсвітки.")
-    + maket("03", "Макет 03: фіолетові панелі Flexident «Приємна стоматологія» та «02 поверх»",
+    + maket("03", "lightbox-sign", "Макет 03: фіолетові панелі Flexident «Приємна стоматологія» та «02 поверх»",
             "Фіолетовий лайтбокс Flexident «02 поверх» з підсвіткою на стіні",
             "Об’ємна вивіска — лайтбокс, яка кріпиться перпендикулярно до стіни або паралельно (залежить від обраного місця розташування). Корпус виконаний у фірмовому фіолетовому кольорі, а графіка пропускає світло, завдяки чому м’яко підсвічується зсередини.")
     + stage("Простір", "Пропозиції для встановлення навігації")
-    + gallery(("flexident/placement-1", "Хол біля входу: місце для фіолетової таблички Flexident «02 поверх»"),
-              ("flexident/placement-2", "Сходи на другий поверх: місце для білої таблички Flexident «02 поверх»"),
-              ("flexident/placement-3", "Хол: місце для білої таблички Flexident зі стрілкою «02 поверх»"), flat=True)
+    + gallery(("flexident/flexident-navigation-lobby-entrance", "Хол біля входу: місце для фіолетової таблички Flexident «02 поверх»"),
+              ("flexident/flexident-navigation-staircase", "Сходи на другий поверх: місце для білої таблички Flexident «02 поверх»"),
+              ("flexident/flexident-navigation-lobby", "Хол: місце для білої таблички Flexident зі стрілкою «02 поверх»"), flat=True, numbered=True)
     + stage("Вхід", "Пропозиції наліпок для входу")
-    + gallery(("flexident/sticker-1", "Наліпка на скляні двері: логотип Flexident і графік роботи"),
-              ("flexident/sticker-2", "Наліпка на скляні двері: логотип Flexident і великі фірмові дуги-усмішки"),
-              ("flexident/sticker-3", "Наліпка на скляні двері: логотип, графік, QR-код і розсип кольорових усмішок")),
+    + gallery(("flexident/flexident-door-sticker-logo-hours", "Наліпка на скляні двері: логотип Flexident і графік роботи"),
+              ("flexident/flexident-door-sticker-smile-arcs", "Наліпка на скляні двері: логотип Flexident і великі фірмові дуги-усмішки"),
+              ("flexident/flexident-door-sticker-qr-pattern", "Наліпка на скляні двері: логотип, графік, QR-код і розсип кольорових усмішок"), numbered=True),
+)
+
+MAMASH = case_page(
+    "mamash", 6, "mamash/mamash-logo", "MAMASH", "MAMASH", "2023–2025",
+    "Поки інші знімали косметику, ми вигадували історії",
+    ("Косметика та Beauty", ["Стратегія", "Мерч", "Комплексний SMM", "Креатив", "Продакшн", "Рекламні кампанії", "Медіа та інфлюенс-маркетинг"],
+     ["Instagram", "Facebook", "Фото- та відеопродакшн"]),
+    stage("Задача", "Для кожної лімітки та свята вигадували щось нове",
+          "Задача: зробити комунікацію MAMASH такою ж виразною, як і сам бренд.",
+          "Ми побудували цілісну систему, у якій стратегія задавала напрям, а креатив дозволяв постійно експериментувати, перетворюючи кожен новий продукт і запуск на окрему історію з впізнаваним характером бренду.")
+    + reels("Відео MAMASH",
+            ("mamash/mamash-reel-sugar-popcorn-saga", "Дівчина в атласній сукні з відерцем попкорну та гелями The Sugar Popcorn Saga"),
+            ("mamash/mamash-reel-nighty-night-bath", "Дівчина у ванні з косметикою MAMASH Nighty Night"),
+            ("mamash/mamash-reel-holiday-candlelight", "Пара за столом при свічках: святкова історія MAMASH"),
+            ("mamash/mamash-reel-summer-sky-spray", "Дівчина на тлі неба розпилює спрей MAMASH"))
+    + gallery(("mamash/mamash-honey-hair-care", "Засоби MAMASH з медом, гребінцем і щіткою на жовтому тлі"),
+              ("mamash/mamash-day-cream-water-splash", "Крем MAMASH під струменем води на скляній полиці"),
+              ("mamash/mamash-proteins-keratin-mask", "Флакони маски й кондиціонера MAMASH Proteins & Keratin крупним планом"))
+    + gallery(("mamash/mamash-face-mask-poppy-glass", "Тюбик маски MAMASH у келиху з квітами маку"),
+              ("mamash/mamash-bathroom-shelf-cosmetics", "Косметика MAMASH на скляних полицях у ванній"))
+    + gallery(("mamash/mamash-model-popcorn-bucket", "Дівчина в атласній сукні й рукавичках з відерцем попкорну MAMASH"),
+              ("mamash/mamash-candle-smoke-stone", "Свічка MAMASH на камені з димом і квітами"),
+              ("mamash/mamash-nighty-night-white-socks", "Дівчина в білих шкарпетках тримає спрей MAMASH Nighty Night"))
+    + gallery(("mamash/mamash-nighty-night-bottles", "Сині флакони MAMASH Nighty Night на білому пледі"),
+              ("mamash/mamash-model-lemons-grass", "Усміхнена дівчина лежить на траві серед лимонів і косметики MAMASH"))
+    + stage("Мерч і пакування", "Допомагали ідеям набувати форми",
+            "Креатив MAMASH не закінчувався на екрані. Ми долучалися до розробки дизайну етикеток, коробок, стікерпаків і друкованих матеріалів, продовжуючи характер бренду в кожній фізичній точці контакту.",
+            "Особливу увагу приділяли лімітованим колекціям: створювали пакування, яке не просто презентувало продукт, а ставало частиною його концепції та досвіду розпакування.",
+            'Designer &amp; concept creator: <a href="https://www.instagram.com/marianavradii/" target="_blank" rel="noopener">@marianavradii</a>')
+    + gallery(("mamash/mamash-home-perfume-box-dieline", "Розгортка коробки аромату для дому MAMASH"),
+              ("mamash/mamash-home-perfume-stand", "Аромат для дому MAMASH на чорній підставці з квіткою маку"),
+              ("mamash/mamash-diffuser-candle-packaging", "Аромадифузор і парфумована свічка MAMASH з коробкою"),
+              ("mamash/mamash-candle-strawberry", "Свічка MAMASH поруч із полуницею та білою квіткою"))
+    + gallery(("mamash/mamash-nighty-night-gift-pack", "Лімітка Nighty Night: спрей, фірмовий пакет з біркою та стікери MAMASH"),
+              ("mamash/mamash-nighty-night-bath-model", "Дівчина у ванні з синім спреєм і пакетом MAMASH Nighty Night"))
+    + gallery(("mamash/mamash-sugar-popcorn-saga-bucket", "Гелі MAMASH The Sugar Popcorn Saga у відерці з попкорном"),
+              ("mamash/mamash-sugar-popcorn-saga-model", "Червоний флакон MAMASH The Sugar Popcorn Saga в руці біля атласної сукні"))
+    + stage("Контент", "Одна стратегія, сотні креативних інтерпретацій",
+            "Ми створювали контент, який працював на різних етапах взаємодії з аудиторією: від першого знайомства з брендом до презентації новинок і стимулювання продажів.",
+            "Поєднували естетику beauty-комунікації з маркетинговими задачами, адаптуючи креативні рішення для соцмереж, рекламних кампаній та сайту. Кожен формат мав свою функцію, але всі разом формували цілісний і впізнаваний образ.")
+    + gallery(("mamash/mamash-instagram-feed-home-fragrance", "Стрічка MAMASH в Instagram: аромати для дому, гайд подарунків"),
+              ("mamash/mamash-instagram-feed-care-candles", "Стрічка MAMASH в Instagram: догляд, свічки, знижка −40%"),
+              ("mamash/mamash-instagram-feed-mamash-girl", "Стрічка MAMASH в Instagram: Mamash Girl, «Жінки для жінок», акція 1+1=3"),
+              ("mamash/mamash-instagram-feed-body-care", "Стрічка MAMASH в Instagram: крем для тіла, маски, знижка −40%"))
+    + stage("Результати", "Результати співпраці",
+            "За два роки співпраці ми допомагали MAMASH розвивати комунікацію, у якій кожна нова колекція отримувала власну історію, а кожен формат — своє місце в загальній системі бренду.")
+    + fig("mamash/mamash-ad-creatives-sale", "Рекламні креативи MAMASH: пост, сторіс і банери зі знижками −30%, −40% та акцією 1+1=3"),
 )
 
 page("index.html", "Портфоліо — Submarine Creative Agency",
@@ -630,4 +690,5 @@ page("samokus.html", "Samokus — кейс Submarine", "Samokus × Submarine: з
 page("kuriar.html", "Куріяр — кейс Submarine", "Куріяр × Submarine: системна присутність бренду в Instagram та Facebook.", "kuriar", KURIAR)
 page("svizhyna.html", "Галицька Свіжина — кейс Submarine", "Галицька Свіжина × Submarine: свіжий погляд на м’ясний SMM для великої мережі.", "svizhyna", SVIZHYNA)
 page("flexident.html", "Flexident — кейс Submarine", "Flexident × Submarine: follow the smile — навігаційна система для стоматологічної клініки.", "flexident", FLEXIDENT)
+page("mamash.html", "MAMASH — кейс Submarine", "MAMASH × Submarine: стратегія, SMM, продакшн і пакування лімітованих колекцій beauty-бренду.", "mamash", MAMASH)
 print(f"built {len(ORDER) + 1} pages")
