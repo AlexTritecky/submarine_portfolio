@@ -103,7 +103,17 @@ CASES = {
         hero="mamash/mamash-cream-tube-model",
     ),
 }
-ORDER = ["okko", "samokus", "kuriar", "svizhyna", "flexident", "mamash"]
+CASES["nepoborna"] = dict(
+    title="NEPOBORNA: репозиціонування бренду в чутливому контексті",
+    year="2024",
+    kpi="Нова комунікаційна концепція",
+    tags="FMCG · SMM-guide · Продакшн",
+    niche="fmcg",
+    service="smm-strategy production",
+    alt="Пляшка NEPOBORNA в брилі льоду на воді",
+    hero="nepoborna/nepoborna-bottle-in-ice-block",
+)
+ORDER = ["okko", "samokus", "kuriar", "svizhyna", "flexident", "mamash", "nepoborna"]
 
 
 def card(key, sizes=SIZES_CARD3, heading="h3", i=0):
@@ -682,6 +692,42 @@ MAMASH = case_page(
     + fig("mamash/mamash-ad-creatives-sale", "Рекламні креативи MAMASH: пост, сторіс і банери зі знижками −30%, −40% та акцією 1+1=3"),
 )
 
+NP = "nepoborna/nepoborna-"
+NEPOBORNA = case_page(
+    "nepoborna", 7, f"{NP}logo", "NEPOBORNA", "NEPOBORNA", "січень–квітень 2024",
+    "Репозиціонування бренду в чутливому контексті",
+    ("FMCG / Продукти та напої", ["SMM-Guide", "Продакшн"], ["Instagram", "Facebook", "Фото- та відеопродакшн"]),
+    stage("Продакшн", "Зйомка до ребрендингу")
+    + gallery((f"{NP}bottles-on-pedestals-wheat", "Три пляшки NEPOBORNA на бетонних постаментах з колосками пшениці"),
+              (f"{NP}bottle-with-appetizers", "Пляшка NEPOBORNA з чарками, лимоном і закусками на столі"),
+              (f"{NP}bottle-in-ice-lemons", "Пляшка NEPOBORNA в брилі льоду з лимонами на синьому тлі"))
+    + gallery((f"{NP}two-bottles-wheat", "Дві пляшки NEPOBORNA з чаркою та колосками на мокрому камені"),
+              (f"{NP}bottle-on-moss", "Пляшка NEPOBORNA на камені з мохом у променях світла"))
+    + stage("Задача", "Змінити сприйняття бренду, зберігши його ідентичність",
+            "Задача: переосмислити комунікацію NEPOBORNA, назва та первинний дизайн пакування якої викликали в аудиторії асоціації зі спекуляцією на темі війни.",
+            "На етапі оновлення дизайну пляшки ми розробили нову комунікаційну концепцію, змістивши фокус із патріотичної риторики на якість продукту, естетику, гастрономічну культуру та соціальну відповідальність.")
+    + gallery((f"{NP}strategy-photo-content", "SMM-guide NEPOBORNA: фотоконтент з напоєм"),
+              (f"{NP}strategy-moodboard", "SMM-guide NEPOBORNA: мудборд візуалу"),
+              (f"{NP}strategy-audience-support", "SMM-guide NEPOBORNA: підтримка ЗСУ та аудиторії"))
+    + stage("SMM-guide", "Highlights",
+            "Оформлення обкладинок хайлайтс також має підкріплювати айдентику бренду, тим самим сприяючи запам’ятовуванню фірмових елементів.")
+    + fig(f"{NP}highlights-covers", "Обкладинки highlights NEPOBORNA до і після: допомога, якість, історія")
+    + stage("SMM-guide", "Фони для репостів",
+            "Оформлення репостів постів у сторіс та UGC-контенту може супроводжуватись розробленими шаблонами фонів та набором стікерів, якими буде уніфіковуватись поширений контент.")
+    + gallery((f"{NP}repost-background-fingerprint", "Фон для репостів NEPOBORNA: відбиток пальця на чорному"),
+              (f"{NP}repost-background-blue-water", "Фон для репостів NEPOBORNA: синя вода з рамкою"),
+              (f"{NP}repost-background-bottle", "Фон для репостів NEPOBORNA: розмита пляшка на темному тлі"))
+    + stage("Контент", "Приклади публікацій")
+    + gallery((f"{NP}post-glass-showcase", "Публікація NEPOBORNA: скляна вітрина з пляшками серед скель"),
+              (f"{NP}post-adaptive-clothing-donation", "Публікація NEPOBORNA: 100 000 грн на адаптивний одяг"),
+              (f"{NP}post-five-reasons-ukrainian-product", "Публікація NEPOBORNA: 5 причин купувати український продукт"))
+    + stage("Контент", "Приклад оформлення каруселі")
+    + gallery((f"{NP}carousel-cover", "Обкладинка каруселі NEPOBORNA «Непідробна класика»"),
+              (f"{NP}carousel-vesper", "Карусель NEPOBORNA: рецепт коктейлю «Веспер»"),
+              (f"{NP}carousel-bloody-mary", "Карусель NEPOBORNA: рецепт коктейлю «Кривава Мері»"),
+              (f"{NP}carousel-long-island", "Карусель NEPOBORNA: рецепт коктейлю «Лонг-Айленд»")),
+)
+
 page("index.html", "Портфоліо — Submarine Creative Agency",
      "Портфоліо Submarine Creative Agency: стратегія, креатив, SMM та інфлюенс-маркетинг з 2018 року.",
      "home", HOME, home=True)
@@ -691,4 +737,5 @@ page("kuriar.html", "Куріяр — кейс Submarine", "Куріяр × Subm
 page("svizhyna.html", "Галицька Свіжина — кейс Submarine", "Галицька Свіжина × Submarine: свіжий погляд на м’ясний SMM для великої мережі.", "svizhyna", SVIZHYNA)
 page("flexident.html", "Flexident — кейс Submarine", "Flexident × Submarine: follow the smile — навігаційна система для стоматологічної клініки.", "flexident", FLEXIDENT)
 page("mamash.html", "MAMASH — кейс Submarine", "MAMASH × Submarine: стратегія, SMM, продакшн і пакування лімітованих колекцій beauty-бренду.", "mamash", MAMASH)
+page("nepoborna.html", "NEPOBORNA — кейс Submarine", "NEPOBORNA × Submarine: репозиціонування бренду в чутливому контексті — SMM-guide і продакшн.", "nepoborna", NEPOBORNA)
 print(f"built {len(ORDER) + 1} pages")
