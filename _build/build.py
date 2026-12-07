@@ -8,7 +8,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 IMG = ROOT / "assets" / "img"
-SITE = "https://alextritecky.github.io/submarine_portfolio/"
+SITE = "https://portfolio.submarineagency.com.ua/"
 MAIL = "mailto:project@submarineagency.com.ua?subject=%D0%9A%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D1%96%D1%8F"
 LENIS = "https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"
 
